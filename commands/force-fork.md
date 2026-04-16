@@ -4,10 +4,10 @@ description: Fork the current Claude Code session by file copy (use when /fork f
 
 Fork the current Claude Code session by copying its JSONL file and companion folder on disk, then rewriting the old session ID to a new one. Use this when the built-in `/fork` command fails because the session is too large to load into memory — this bypasses Claude Code entirely and works at any size.
 
-Run the `force-fork` script (on PATH via plugin `bin/`). If `$ARGUMENTS` is empty, it auto-picks the most-recently-modified session in the current project dir (which, when you're forking the active session, is the current one). Otherwise it treats `$ARGUMENTS` as the old session ID.
+Run the `force-fork.js` script (on PATH via plugin `bin/`). If `$ARGUMENTS` is empty, it auto-picks the most-recently-modified session in the current project dir (which, when you're forking the active session, is the current one). Otherwise it treats `$ARGUMENTS` as the old session ID.
 
 ```bash
-force-fork $ARGUMENTS
+node "$(which force-fork.js)" $ARGUMENTS
 ```
 
 After it prints the new session ID, relay the `claude --resume <new-id>` command to the user verbatim. Do not modify or delete the original session files — leave them alone.

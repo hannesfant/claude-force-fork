@@ -37,18 +37,18 @@ claude --resume <new-session-id>
 
 Claude Code stores sessions in `~/.claude/projects/<project-slug>/`:
 
-| File | Purpose |
-|------|---------|
-| `<id>.jsonl` | Conversation transcript (one JSON object per line) |
-| `<id>/subagents/` | Subagent conversation logs |
-| `<id>/tool-results/` | Large tool output stored out-of-band |
+| File                 | Purpose                                            |
+| -------------------- | -------------------------------------------------- |
+| `<id>.jsonl`         | Conversation transcript (one JSON object per line) |
+| `<id>/subagents/`    | Subagent conversation logs                         |
+| `<id>/tool-results/` | Large tool output stored out-of-band               |
 
 The `force-fork` script:
 
 1. Finds the session JSONL (by argument or most-recent mtime)
 2. Generates a new UUID
 3. Copies the JSONL and companion folder
-4. Rewrites the old session ID to the new one inside the copies via `sed`
+4. Rewrites the old session ID to the new one inside the copies
 
 Per-message UUIDs (`uuid`, `parentUuid`) are preserved — only the session-level ID string is replaced.
 

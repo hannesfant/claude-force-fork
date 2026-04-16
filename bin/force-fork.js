@@ -4,12 +4,16 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const projectSlug = process.cwd().replace(/\//g, "-").replace(/\\/g, "-").replace(/:/g, "");
+const projectSlug = process
+  .cwd()
+  .replace(/\//g, "-")
+  .replace(/\\/g, "-")
+  .replace(/:/g, "");
 const projectDir = path.join(
   process.env.HOME || process.env.USERPROFILE,
   ".claude",
   "projects",
-  projectSlug
+  projectSlug,
 );
 
 if (!fs.existsSync(projectDir)) {
