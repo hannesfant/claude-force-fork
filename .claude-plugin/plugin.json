@@ -1,0 +1,16 @@
+{
+  "name": "force-fork",
+  "description": "Fork oversized Claude Code sessions by file copy when /fork fails",
+  "version": "1.0.0",
+  "author": {
+    "name": "Hannes Fant",
+    "email": "hannes@strawberrybrowser.com"
+  },
+  "repository": "https://github.com/hannesfant/claude-force-fork",
+  "license": "MIT",
+  "keywords": [
+    "fork",
+    "session",
+    "recovery"
+  ]
+}
